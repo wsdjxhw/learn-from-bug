@@ -6,6 +6,13 @@
 
 首次建表脚本已在临时 MySQL 8.4.13 实例验证。创建了 8 张表和 10 条外键。已验证历史版本保留、提交幂等键的唯一约束、任务租约和判题状态约束。
 
+## 前端骨架
+
+- 在 `frontend/` 执行 `npm ci` 安装依赖，执行 `npm run dev` 启动，执行 `npm run build` 检查类型并构建。
+- 开发时，Vite 把同源 `/api` 请求转发到 `http://localhost:8080`。Java 端口不同时，在 `frontend/.env.local` 设置 `API_PROXY_TARGET`。
+- 路由表用 `requiresSession` 标记做题页和练习记录。当前可直接预览页面骨架，会话校验和登录弹窗待接入。
+- 做题页按需加载。访问首页或题目列表时无需下载 CodeMirror。
+
 ## 已定方向
 
 - 第一版面向开发者。
