@@ -30,6 +30,7 @@ export function PracticePage() {
           <section className="panel" aria-labelledby="cases-heading">
             <h2 id="cases-heading">公开样例</h2>
           </section>
+          {/* 运行结果来自公开样例，判题结果来自提交。两个区域后续独立更新。 */}
           <section className="panel" aria-labelledby="run-heading">
             <h2 id="run-heading">运行结果</h2>
           </section>

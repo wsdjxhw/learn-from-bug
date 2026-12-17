@@ -138,6 +138,7 @@ a {
   text-align: center;
 }
 
+/* 两列可独立收缩，避免编辑器里的长代码把页面撑宽。 */
 .practice-grid {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
