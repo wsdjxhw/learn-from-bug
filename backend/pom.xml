@@ -4,6 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
+    <!-- 由 Spring Boot 父工程统一管理依赖版本和 Maven 插件配置。 -->
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
@@ -15,19 +16,23 @@
     <artifactId>backend</artifactId>
     <version>0.1.0-SNAPSHOT</version>
 
+    <!-- 后端按架构设计使用 Java 25 编译。 -->
     <properties>
         <java.version>25</java.version>
     </properties>
 
     <dependencies>
+        <!-- Spring MVC 接收浏览器 API 请求并输出 JSON。 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc</artifactId>
         </dependency>
+        <!-- Mapper 层后续通过 JdbcClient 访问关系数据库。 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-jdbc</artifactId>
         </dependency>
+        <!-- Flyway 管理迁移，运行时使用 MySQL 扩展和 JDBC 驱动。 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-flyway</artifactId>
@@ -46,6 +51,7 @@
 
     <build>
         <resources>
+            <!-- 打包服务配置，并从仓库根目录取迁移脚本，避免维护两份 SQL。 -->
             <resource>
                 <directory>src/main/resources</directory>
             </resource>
@@ -58,6 +64,7 @@
             </resource>
         </resources>
         <plugins>
+            <!-- 生成可用 java -jar 启动的应用包。 -->
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>

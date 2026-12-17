@@ -1,6 +1,6 @@
 # 模块路径
 
-- `backend/` 是 Java 后端。API 和后台模块在 `backend/src/main/java/com/learnfrombug/backend/`。
+- `backend/` 是 Java 后端。Java 根包在 `backend/src/main/java/com/learnfrombug/backend/`。根包先分 `controller/`、`service/`、`mapper/` 三层，各层再按功能分包。
 - `ai-service/` 是 Python AI 服务。入口是 `main.py`。
 - `frontend/` 是 React 前端。路由在 `src/app/`，页面在 `src/pages/`，编辑器在 `src/modules/editor/`。
 - `sandbox-js/` 是 Windows 本地 JavaScript 执行器。入口是 `run.mjs`，QuickJS 执行逻辑在 `worker.mjs`。

@@ -16,6 +16,7 @@
 ## 后端骨架
 
 - Java 入口在 `backend/`，Python 入口在 `ai-service/`。接口已按契约登记，目前统一返回 HTTP 501。业务逻辑、鉴权、后台调度和外部调用待实现。
+- Java 根包只设 `controller`、`service`、`mapper` 三个目录，每层再按功能分包。控制器调用服务层。Mapper 预留给 `JdbcClient` 查询和映射，事务边界由服务层负责。
 - Maven 打包时从仓库根目录的 `db/migration/` 读取迁移脚本。Flyway 从应用的 classpath 读取脚本。维护迁移时只改根目录下的原文件。
 - 本地可用 `scaffold` 配置启动 Java，跳过数据源和迁移。启动命令见[后端设计](BACKEND.md#本地启动骨架)。
 - 已验证 Java 打包、两个服务的 15 条占位路由，以及从打包文件迁移空 MySQL 8.4 数据库。

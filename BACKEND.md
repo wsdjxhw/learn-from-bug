@@ -15,6 +15,18 @@
 
 Spring Boot 提供页面 API。后台任务和 Web 请求使用各自的并发池。浏览器只访问 Java。Python 接收所需数据并返回候选结果。沙箱负责运行代码。Java 决定判题和发布的最终结果。
 
+## 代码分层
+
+Java 根包 `com.learnfrombug.backend` 下只有 `controller`、`service`、`mapper` 三个目录。各层内部按功能分包。例如账号相关代码放在 `controller.auth`、`service.auth` 和 `mapper.auth`。启动类直接放在根包。
+
+| 层 | 职责 |
+|---|---|
+| `controller` | 定义 HTTP 路由，提取请求参数并调用服务层。HTTP 错误响应放在 `controller.common`。 |
+| `service` | 执行业务规则、协调外部调用并管理事务边界。后台任务和出题发布放在 `service.job` 和 `service.generation`。 |
+| `mapper` | 将 SQL 和记录映射集中在各功能对应的包内。后续通过 Spring JDBC 的 `JdbcClient` 访问 MySQL。 |
+
+目前控制器已连接到服务层，接口统一返回 HTTP 501。Mapper 包记录数据职责，实际查询随对应功能接入。
+
 ## 本地启动骨架
 
 Java 使用 OpenJDK 25 和 Maven。从仓库根目录执行以下命令。
