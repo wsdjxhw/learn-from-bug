@@ -6,5 +6,6 @@
 - `BACKEND.md` 记录后端模块、判题流程、个人记录查询和事务边界。
 - `FRONTEND.md` 记录前端模块、路由和页面状态。
 - `DATA_MODEL.md` 记录 MySQL 表、索引、约束和状态。
+- `db/migration/` 存放 Flyway 的 MySQL 迁移脚本。
 - `API.md` 记录浏览器接口和 Java 调用 Python 的内部契约。
 - `HANDOFF.md` 记录产品规则、题目规格和当前交接状态。

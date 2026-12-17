@@ -1,6 +1,6 @@
 # 第一版前端模块设计
 
-本设计沿用[第一版架构](ARCHITECTURE.md)和[产品交接](HANDOFF.md)。技术基线按 React、TypeScript、Vite 和 CodeMirror 6 设计，保留为候选。浏览器只访问 Java 的 `/api`。模块分工见[后端模块设计](BACKEND.md)。
+本设计沿用[第一版架构](ARCHITECTURE.md)和[产品交接](HANDOFF.md)。前端采用 React、TypeScript、Vite 和 CodeMirror 6。浏览器只访问 Java 的 `/api`。模块分工见[后端模块设计](BACKEND.md)。
 
 ## 页面和模块
 

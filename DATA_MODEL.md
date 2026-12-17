@@ -1,6 +1,8 @@
-# 第一版 MySQL 表设计草案
+# 第一版 MySQL 表设计
 
-以 MySQL 8.4 LTS 和 InnoDB 为建议基线，版本待确认。本文定义字段、约束和查询路径。迁移脚本等设计确认后再写。[MySQL 外键](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html)
+使用 MySQL 8.4 LTS 和 InnoDB。本文定义字段、约束和查询路径。首次建表脚本见 [V1__initial_schema.sql](db/migration/V1__initial_schema.sql)。[MySQL 外键](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html)
+
+脚本由 Flyway 在已选中的空库执行。Java 应用从项目根目录启动时，可配置 `spring.flyway.locations=filesystem:db/migration`。使用 `spring-boot-starter-flyway` 和 `flyway-mysql`。建表文件只定义结构，账号与首批题目由独立流程创建。[Spring Boot 数据库迁移](https://docs.spring.io/spring-boot/4.1/how-to/data-initialization.html)
 
 ## 关系总览
 
@@ -20,6 +22,8 @@ erDiagram
 共有 **8 张表**。个人页从提交汇总。公开样例的单次运行结果直接返回，由页面保留。
 
 主键建议使用正整数 `BIGINT`，由数据库生成。外键使用相同类型。时间使用 `DATETIME(3)`，Java 统一写入和读取 UTC。字符集用 `utf8mb4`。下表中写「可空」的字段允许 SQL `NULL`，其他业务字段必填。
+
+版本号和用例顺序从 1 开始。建表脚本校验提交终态、AI 状态和完成时间的组合，也校验任务领取状态和租约字段的组合。账号规范化和预设用例归属由 Java 校验。
 
 外键按关系图建立。`sessions.user_id`、`submissions.user_id` 指向用户，`problem_versions.problem_id` 指向题目，`test_cases.problem_version_id` 指向版本。用例结果关联提交和可选的预设用例，任务关联可选的提交或发布版本。题目的当前版本、提交的题目版本使用下文的复合外键。
 

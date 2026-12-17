@@ -2,7 +2,9 @@
 
 初版页面、判题规则和验收项见[初版产品需求文档](初版产品需求文档.md)。
 
-技术选型和系统结构见[架构总览](ARCHITECTURE.md)。模块分工见[后端设计](BACKEND.md)和[前端设计](FRONTEND.md)。[MySQL 表设计](DATA_MODEL.md)和 [API 契约](API.md)已形成评审草案。
+技术选型已确认，见[架构总览](ARCHITECTURE.md)。模块分工见[后端设计](BACKEND.md)和[前端设计](FRONTEND.md)。[MySQL 表设计](DATA_MODEL.md)包含首次建表脚本。[API 契约](API.md)供接口开发使用。
+
+首次建表脚本已在临时 MySQL 8.4.13 实例验证。创建了 8 张表和 10 条外键。已验证历史版本保留、提交幂等键的唯一约束、任务租约和判题状态约束。
 
 ## 已定方向
 
