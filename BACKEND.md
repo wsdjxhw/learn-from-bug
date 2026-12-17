@@ -1,6 +1,6 @@
 # 第一版后端模块设计
 
-后端采用 Java、Spring Boot 和 MySQL。Python 负责模型调用，QuickJS 沙箱执行 JavaScript。技术选型见[架构总览](ARCHITECTURE.md)。页面需要的数据和 HTTP 路径见[前端接口草案](FRONTEND.md#api-与字段草案)。
+后端采用 Java、Spring Boot 和 MySQL。Python 负责模型调用，QuickJS 沙箱执行 JavaScript。技术选型见[架构总览](ARCHITECTURE.md)。HTTP 路径和数据结构见 [API 契约](API.md)。
 
 ## 模块职责
 
@@ -55,4 +55,4 @@ Java 校验提交归属。复盘接口同时校验该次提交是否通过，通
 - 提交、用例结果和复盘都能追溯到题目版本。
 - 个人页需要按用户和题目汇总、按时间读取历史、判断是否曾通过。
 - 后台任务需要按状态和领取期限查询。提交入队和出题发布各有事务边界。
-- 字段类型、主外键、索引和迁移方式留在 MySQL 表设计中确定。
+- 字段类型、主外键和索引见 [MySQL 表设计草案](DATA_MODEL.md)。迁移方式待确认。

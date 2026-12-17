@@ -2,7 +2,7 @@
 
 初版页面、判题规则和验收项见[初版产品需求文档](初版产品需求文档.md)。
 
-技术选型和系统结构见[架构总览](ARCHITECTURE.md)。模块职责和判题流程见[后端设计](BACKEND.md)。页面、个人主页和接口草案见[前端设计](FRONTEND.md)。下一轮做 MySQL 表、索引和约束设计。
+技术选型和系统结构见[架构总览](ARCHITECTURE.md)。模块分工见[后端设计](BACKEND.md)和[前端设计](FRONTEND.md)。[MySQL 表设计](DATA_MODEL.md)和 [API 契约](API.md)已形成评审草案。
 
 ## 已定方向
 

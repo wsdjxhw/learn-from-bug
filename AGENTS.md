@@ -4,5 +4,7 @@
 - `sandbox-js/examples/` 存放 Java 后端调用执行器的示例。
 - `ARCHITECTURE.md` 记录技术选型、模块分工和设计顺序。
 - `BACKEND.md` 记录后端模块、判题流程、个人记录查询和事务边界。
-- `FRONTEND.md` 记录前端模块、路由、页面状态和 API 草案。
+- `FRONTEND.md` 记录前端模块、路由和页面状态。
+- `DATA_MODEL.md` 记录 MySQL 表、索引、约束和状态。
+- `API.md` 记录浏览器接口和 Java 调用 Python 的内部契约。
 - `HANDOFF.md` 记录产品规则、题目规格和当前交接状态。
