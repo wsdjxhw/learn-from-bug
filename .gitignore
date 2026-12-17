@@ -1,1 +1,4 @@
 /product/
+/backend/target/
+/ai-service/.venv/
+/ai-service/**/__pycache__/

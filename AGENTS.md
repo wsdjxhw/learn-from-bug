@@ -1,5 +1,7 @@
 # 模块路径
 
+- `backend/` 是 Java 后端。API 和后台模块在 `backend/src/main/java/com/learnfrombug/backend/`。
+- `ai-service/` 是 Python AI 服务。入口是 `main.py`。
 - `sandbox-js/` 是 Windows 本地 JavaScript 执行器。入口是 `run.mjs`，QuickJS 执行逻辑在 `worker.mjs`。
 - `sandbox-js/examples/` 存放 Java 后端调用执行器的示例。
 - `ARCHITECTURE.md` 记录技术选型、模块分工和设计顺序。
