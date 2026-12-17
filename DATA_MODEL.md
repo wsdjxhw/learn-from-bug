@@ -2,7 +2,7 @@
 
 使用 MySQL 8.4 LTS 和 InnoDB。本文定义字段、约束和查询路径。首次建表脚本见 [V1__initial_schema.sql](db/migration/V1__initial_schema.sql)。[MySQL 外键](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html)
 
-脚本由 Flyway 在已选中的空库执行。Java 应用从项目根目录启动时，可配置 `spring.flyway.locations=filesystem:db/migration`。使用 `spring-boot-starter-flyway` 和 `flyway-mysql`。建表文件只定义结构，账号与首批题目由独立流程创建。[Spring Boot 数据库迁移](https://docs.spring.io/spring-boot/4.1/how-to/data-initialization.html)
+脚本由 Flyway 在已选中的空库执行。Maven 将根目录的迁移脚本打包到 Java 应用。Flyway 从 `classpath:db/migration` 读取脚本。应用使用 `spring-boot-starter-flyway` 和 `flyway-mysql`。建表文件只定义结构，账号与首批题目由独立流程创建。[Spring Boot 数据库迁移](https://docs.spring.io/spring-boot/4.1/how-to/data-initialization.html)
 
 ## 关系总览
 
