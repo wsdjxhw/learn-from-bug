@@ -15,6 +15,34 @@
 
 Spring Boot 提供页面 API。后台任务和 Web 请求使用各自的并发池。浏览器只访问 Java。Python 接收所需数据并返回候选结果。沙箱负责运行代码。Java 决定判题和发布的最终结果。
 
+## 本地启动骨架
+
+Java 使用 OpenJDK 25 和 Maven。从仓库根目录执行以下命令。
+
+```powershell
+mvn -f backend/pom.xml "-Dspring-boot.run.profiles=scaffold" spring-boot:run
+```
+
+`scaffold` 只在本机监听，并跳过数据源和 Flyway。普通启动使用 `SPRING_DATASOURCE_URL`、`SPRING_DATASOURCE_USERNAME` 和 `SPRING_DATASOURCE_PASSWORD` 连接 MySQL。先创建空库。Maven 会打包根目录的迁移脚本，Flyway 会在应用启动时执行。
+
+Python 使用 3.12。在另一个终端从仓库根目录执行以下命令。
+
+```powershell
+Set-Location ai-service
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000
+```
+
+服务启动后，在另一个终端检查路由。两条请求都应返回 HTTP 501。
+
+```powershell
+curl.exe -i http://127.0.0.1:8080/api/problems
+curl.exe -i -X POST http://127.0.0.1:8000/internal/problem-candidates
+```
+
+Java 和 Python 可以独立启动。当前路由只占位，鉴权、后台任务和外部调用待接入。
+
 ## 运行与提交判题
 
 1. 「运行」只执行公开样例，直接返回实际值、日志和运行错误。本次运行不会成为练习记录。
