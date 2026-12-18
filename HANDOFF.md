@@ -28,6 +28,7 @@
 - 根目录提供 `start-backend.cmd` 双击入口。启动窗口会保留，支持 Windows PowerShell 和 PowerShell 7。已验证 Windows PowerShell 能进入密码输入步骤。
 - 本机 8080 到 8082 已有其他 Java 服务监听。启动脚本会自动选择空闲端口，并维护本地前端代理。已用隔离库验证端口切换和启动。日志写入 `backend/target/backend-startup.log`。
 - 2026-12-18 已确认后端连接本机 `bug`，Flyway 到版本 2。该次启动使用 8083 端口。端口以每次启动日志为准。
+- 默认数据库地址和端口已写入 `application.properties`。本机密码填写在 Git 忽略的 `backend/config/database.local.properties`。启动脚本优先读取该文件。
 
 ## 已定方向
 

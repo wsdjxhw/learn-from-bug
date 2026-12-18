@@ -57,7 +57,9 @@ Java 和 Python 可以独立启动。当前路由只占位，鉴权、后台任�
 
 ## 连接本机 bug 库
 
-在项目根目录双击 `start-backend.cmd`。窗口会保留，启动时在本机输入密码。也可在 PowerShell 中执行 `./backend/start-local.ps1`。需要 Java 25 和 Maven。脚本优先查找已安装的工具，也会查找此前下载到临时目录的工具和 Maven 缓存。临时目录清理后需重新安装工具。脚本默认连接 `127.0.0.1:3306/bug`。直接运行 PowerShell 脚本时，可用 `-DatabaseUser`、`-DatabaseHost` 和 `-DatabasePort` 覆盖连接参数。
+默认地址、账号和端口写在 `backend/src/main/resources/application.properties`。本机密码写在 `backend/config/database.local.properties` 的 `spring.datasource.password=` 后面。此文件已由 Git 忽略。首次使用需要自行填写密码。IDEA 可直接运行 `BackendApplication`，使用 Java 25。默认端口为 8083，启动前先停止占用该端口的本项目实例。
+
+在项目根目录双击 `start-backend.cmd`。窗口会保留。脚本优先读取本地密码文件，未填写时提示输入密码。也可在 PowerShell 中执行 `./backend/start-local.ps1`。需要 Java 25 和 Maven。脚本优先查找已安装的工具，也会查找此前下载到临时目录的工具和 Maven 缓存。临时目录清理后需重新安装工具。脚本默认连接 `127.0.0.1:3306/bug`。直接运行 PowerShell 脚本时，可用 `-DatabaseUser`、`-DatabaseHost` 和 `-DatabasePort` 覆盖连接参数。
 
 脚本先用 JDBC 只读检查库名、版本和表数量，再启动 Java。空库或已有 Flyway 历史的库可执行迁移。其他非空库会停止。迁移会在 `bug` 中创建项目表和校验触发器。连接密码只在当前进程环境中使用。
 

@@ -39,6 +39,7 @@ if (Test-Path $cachedRepository) { $mavenOptions += "-Dmaven.repo.local=$cachedR
 
 $driverFile = Join-Path $backendDirectory 'target/local-mysql-driver.jar'
 $databaseUrl = "jdbc:mysql://${DatabaseHost}:${DatabasePort}/bug"
+$localConfig = Join-Path $backendDirectory 'config/database.local.properties'
 $previousUrl = $env:SPRING_DATASOURCE_URL
 $previousUser = $env:SPRING_DATASOURCE_USERNAME
 $previousPassword = $env:SPRING_DATASOURCE_PASSWORD
@@ -51,10 +52,18 @@ try {
     $env:Path = "$(Join-Path $javaHome 'bin');$previousPath"
     $env:SPRING_DATASOURCE_URL = $databaseUrl
     $env:SPRING_DATASOURCE_USERNAME = $DatabaseUser
-    $env:SPRING_DATASOURCE_PASSWORD = [System.Net.NetworkCredential]::new('', (Read-Host '输入 bug 库的 MySQL 密码' -AsSecureString)).Password
+    $hasLocalPassword = (Test-Path $localConfig) -and [bool](Get-Content -LiteralPath $localConfig | Where-Object {
+        $_ -match '^\s*spring\.datasource\.password\s*[:=]\s*\S'
+    })
+    if ($hasLocalPassword) {
+        Remove-Item Env:SPRING_DATASOURCE_PASSWORD -ErrorAction SilentlyContinue
+        Remove-Item Env:SPRING_FLYWAY_PASSWORD -ErrorAction SilentlyContinue
+    } else {
+        $env:SPRING_DATASOURCE_PASSWORD = [System.Net.NetworkCredential]::new('', (Read-Host '输入 bug 库的 MySQL 密码' -AsSecureString)).Password
+        $env:SPRING_FLYWAY_PASSWORD = $env:SPRING_DATASOURCE_PASSWORD
+    }
     $env:SPRING_FLYWAY_URL = $databaseUrl
     $env:SPRING_FLYWAY_USER = $DatabaseUser
-    $env:SPRING_FLYWAY_PASSWORD = $env:SPRING_DATASOURCE_PASSWORD
 
     # 从应用包提取项目实际使用的 JDBC 驱动。
     & $maven @mavenOptions -f (Join-Path $backendDirectory 'pom.xml') package '-DskipTests' -q
@@ -70,7 +79,7 @@ try {
         [System.IO.Compression.ZipFileExtensions]::ExtractToFile($drivers[0], $driverFile, $true)
     }
     finally { $archive.Dispose() }
-    & java '-Dfile.encoding=UTF-8' --class-path $driverFile (Join-Path $backendDirectory 'CheckDatabase.java')
+    & java '-Dfile.encoding=UTF-8' --class-path $driverFile (Join-Path $backendDirectory 'CheckDatabase.java') $localConfig
     if ($LASTEXITCODE -ne 0) { throw '数据库检查未通过。未启动后端，也未执行迁移。' }
 
     # 保留其他服务，选择当前空闲的本地端口。

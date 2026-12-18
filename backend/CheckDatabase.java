@@ -1,12 +1,23 @@
 import java.sql.DriverManager;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Properties;
 
 // 只读取连接信息和表数量，不修改数据库。
 class CheckDatabase {
     public static void main(String[] args) throws Exception {
+        String password = System.getenv("SPRING_DATASOURCE_PASSWORD");
+        if ((password == null || password.isEmpty()) && args.length > 0 && Files.exists(Path.of(args[0]))) {
+            var properties = new Properties();
+            try (var reader = Files.newBufferedReader(Path.of(args[0]))) {
+                properties.load(reader);
+            }
+            password = properties.getProperty("spring.datasource.password");
+        }
         try (var connection = DriverManager.getConnection(
                 System.getenv("SPRING_DATASOURCE_URL"),
                 System.getenv("SPRING_DATASOURCE_USERNAME"),
-                System.getenv("SPRING_DATASOURCE_PASSWORD"));
+                password);
              var statement = connection.createStatement()) {
             String version;
             try (var result = statement.executeQuery("SELECT DATABASE(), VERSION()")) {

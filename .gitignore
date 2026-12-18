@@ -6,3 +6,4 @@
 /frontend/dist/
 /frontend/.env.local
 /.idea/
+/backend/config/database.local.properties
