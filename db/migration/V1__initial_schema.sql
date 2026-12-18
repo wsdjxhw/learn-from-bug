@@ -3,7 +3,7 @@
 
 CREATE TABLE users (
     id BIGINT NOT NULL AUTO_INCREMENT,
-    username VARCHAR(64) COLLATE utf8mb4_0900_bin NOT NULL,
+    username VARCHAR(64) COLLATE utf8mb4_bin NOT NULL,
     password_hash VARCHAR(255) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
     status VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'ACTIVE',
     created_at DATETIME(3) NOT NULL,
