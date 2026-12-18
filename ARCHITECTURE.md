@@ -7,7 +7,7 @@
 | 层 | 选型 | 状态 |
 |---|---|---|
 | Java 后端 | OpenJDK 25 LTS、Spring Boot 4.1.3、Maven。用一个应用管理业务接口和后台任务。 | 已定。 |
-| 数据库 | MySQL 8.4 LTS、Spring JDBC 的 `JdbcClient`、Flyway。MySQL 保存业务数据和后台任务。 | 已定。 |
+| 数据库 | MySQL 8.0.12、Spring JDBC 的 `JdbcClient`、Flyway。兼容已验证的 MySQL 8.4。 | 本地使用现有版本。 |
 | AI | Python 3.12 + FastAPI。Java 按固定工作流调用出题和找反例。 | 已定。模型供应商和型号通过部署配置指定。 |
 | 执行沙箱 | Windows 本地 Node.js 24+ 子进程，使用 QuickJS WebAssembly 执行 JavaScript。 | 已定，已完成本地验证。 |
 | Web 前端 | React + TypeScript + Vite。代码编辑器用 CodeMirror 6。 | 已定。 |

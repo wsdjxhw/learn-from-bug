@@ -15,11 +15,19 @@
 
 ## 后端骨架
 
+- 后端开发顺序、交付内容和验收标准见 [BACKEND_PLAN.md](BACKEND_PLAN.md)。第一阶段第 1 步已通过，第一阶段整体尚未验收。
 - Java 入口在 `backend/`，Python 入口在 `ai-service/`。接口已按契约登记，目前统一返回 HTTP 501。业务逻辑、鉴权、后台调度和外部调用待实现。
 - Java 根包只设 `controller`、`service`、`mapper` 三个目录，每层再按功能分包。控制器调用服务层。Mapper 预留给 `JdbcClient` 查询和映射，事务边界由服务层负责。
 - Maven 打包时从仓库根目录的 `db/migration/` 读取迁移脚本。Flyway 从应用的 classpath 读取脚本。维护迁移时只改根目录下的原文件。
 - 本地可用 `scaffold` 配置启动 Java，跳过数据源和迁移。启动命令见[后端设计](BACKEND.md#本地启动骨架)。
 - 已验证 Java 打包、两个服务的 15 条占位路由，以及从打包文件迁移空 MySQL 8.4 数据库。
+- 后端已加入普通测试和显式启用的 MySQL 集成测试。`mysql-it` 需要本机专用空库，使用方式见 [后端测试](BACKEND.md#后端测试)。测试检查应用首次迁移和重复启动。
+- 2026-12-18，后端计划第一阶段第 1 步测试环境验收通过。临时 MySQL 实例已关闭。下一步是统一接口基础能力，验收记录见 [后端计划](BACKEND_PLAN.md#验收记录)。
+- 本机 `bug` 库连接入口为 `backend/start-local.ps1`。已适配 MySQL 8.0.12，并在独立实例验证迁移和启动。空库或有 Flyway 历史的库可执行迁移。启动时需本机输入密码。临时实例已关闭。
+- 当前终端默认 Java 17，Maven 未加入 PATH。启动脚本会自动查找此前下载的 Java 25、Maven 和依赖缓存。已在无额外 PATH 配置的环境复验启动成功。
+- 根目录提供 `start-backend.cmd` 双击入口。启动窗口会保留，支持 Windows PowerShell 和 PowerShell 7。已验证 Windows PowerShell 能进入密码输入步骤。
+- 本机 8080 到 8082 已有其他 Java 服务监听。启动脚本会自动选择空闲端口，并维护本地前端代理。已用隔离库验证端口切换和启动。日志写入 `backend/target/backend-startup.log`。
+- 2026-12-18 已确认后端连接本机 `bug`，Flyway 到版本 2。该次启动使用 8083 端口。端口以每次启动日志为准。
 
 ## 已定方向
 

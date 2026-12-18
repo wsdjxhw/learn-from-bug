@@ -7,6 +7,7 @@
 - `sandbox-js/examples/` 存放 Java 后端调用执行器的示例。
 - `ARCHITECTURE.md` 记录技术选型、模块分工和设计顺序。
 - `BACKEND.md` 记录后端模块、判题流程、个人记录查询和事务边界。
+- `BACKEND_PLAN.md` 记录后端开发顺序和各阶段验收标准。
 - `FRONTEND.md` 记录前端模块、路由和页面状态。
 - `DATA_MODEL.md` 记录 MySQL 表、索引、约束和状态。
 - `db/migration/` 存放 Flyway 的 MySQL 迁移脚本。

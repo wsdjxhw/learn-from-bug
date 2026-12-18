@@ -55,6 +55,37 @@ curl.exe -i -X POST http://127.0.0.1:8000/internal/problem-candidates
 
 Java 和 Python 可以独立启动。当前路由只占位，鉴权、后台任务和外部调用待接入。
 
+## 连接本机 bug 库
+
+在项目根目录双击 `start-backend.cmd`。窗口会保留，启动时在本机输入密码。也可在 PowerShell 中执行 `./backend/start-local.ps1`。需要 Java 25 和 Maven。脚本优先查找已安装的工具，也会查找此前下载到临时目录的工具和 Maven 缓存。临时目录清理后需重新安装工具。脚本默认连接 `127.0.0.1:3306/bug`。直接运行 PowerShell 脚本时，可用 `-DatabaseUser`、`-DatabaseHost` 和 `-DatabasePort` 覆盖连接参数。
+
+脚本先用 JDBC 只读检查库名、版本和表数量，再启动 Java。空库或已有 Flyway 历史的库可执行迁移。其他非空库会停止。迁移会在 `bug` 中创建项目表和校验触发器。连接密码只在当前进程环境中使用。
+
+若 8080 已被占用，脚本会选择 8081 到 8090 中的空闲端口。脚本可创建或更新由它管理的前端代理配置。前端已运行时需重启。启动日志保存在 `backend/target/backend-startup.log`。
+
+MySQL 8.0.12 不执行 `CHECK`，迁移使用触发器补足校验。已在独立的 8.0.12 和 8.4 实例验证。创建触发器需要相应数据库权限。旧版 MySQL 仅用于当前本地环境，上线前应升级并重新验收。
+
+## 后端测试
+
+普通测试不需要 MySQL。在仓库根目录执行 `mvn -f backend/pom.xml test`。执行 `mvn -f backend/pom.xml package` 可同时检查打包。
+
+真实 MySQL 测试使用 `mysql-it` 配置。先在本机 MySQL 8.0.12 或 8.4 创建一个新的空库，库名以 `learnfrombug_test_` 开头。测试账号只授予该库所需权限。测试不会清空已有库。每次运行需使用新的空库。
+
+在当前终端设置以下环境变量。使用本机实际端口、测试库名和测试账号。密码从安全渠道输入，不写入仓库。
+
+```powershell
+$env:TEST_MYSQL_URL = 'jdbc:mysql://127.0.0.1:3306/learnfrombug_test_migration'
+$env:TEST_MYSQL_USER = '测试账号'
+$env:TEST_MYSQL_PASSWORD = Read-Host '输入测试账号密码' -MaskInput
+mvn -f backend/pom.xml -Pmysql-it verify
+```
+
+测试只接受 `localhost` 或 `127.0.0.1`、显式端口和指定前缀的库名。地址不能带查询参数。测试会启动两次应用，检查首次迁移和第二次启动。测试完成后清除终端中的密码变量。
+
+```powershell
+Remove-Item Env:TEST_MYSQL_PASSWORD
+```
+
 ## 运行与提交判题
 
 1. 「运行」只执行公开样例，直接返回实际值、日志和运行错误。本次运行不会成为练习记录。
